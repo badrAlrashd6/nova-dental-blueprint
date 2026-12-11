@@ -31,6 +31,7 @@ export type Database = {
           status: Database["public"]["Enums"]["appointment_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doctor_slug?: string | null
@@ -70,7 +71,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_nova_admin: { Args: never; Returns: boolean }
+      is_nova_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       appointment_status: "pending" | "confirmed" | "cancelled" | "completed"
