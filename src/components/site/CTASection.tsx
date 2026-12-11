@@ -4,10 +4,12 @@ import { Container } from "@/components/site/Container";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
-import { site, ui } from "@/lib/site";
+import { ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 
 export function CTASection() {
   const { t } = useLang();
+  const site = useSite();
 
   return (
     <section className="py-20 sm:py-24">

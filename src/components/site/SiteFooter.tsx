@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
-import { navLinks, site, ui } from "@/lib/site";
+import { navLinks, ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 import { featuredServices } from "@/content/clinic";
 import { useLang } from "@/lib/i18n";
 import { ContactValue } from "@/components/site/ContactValue";
@@ -10,6 +11,7 @@ import type { ReactNode } from "react";
 
 export function SiteFooter() {
   const { t } = useLang();
+  const site = useSite();
 
   return (
     <footer className="relative mt-24 border-t border-border bg-secondary/40">
@@ -18,7 +20,7 @@ export function SiteFooter() {
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              {t(ui.heroDesc)}
+              {t(site.description ?? ui.heroDesc)}
             </p>
             <div className="mt-6 flex items-center gap-3">
               <SocialLink href={site.social.instagram} label="Instagram">

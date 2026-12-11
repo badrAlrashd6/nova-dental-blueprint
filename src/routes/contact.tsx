@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { CTASection } from "@/components/site/CTASection";
 import { useLang } from "@/lib/i18n";
 import { ContactValue } from "@/components/site/ContactValue";
-import { navLinks, site, ui } from "@/lib/site";
+import { navLinks, ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 import location from "@/assets/clinic-location.jpg";
 import aboutClinic from "@/assets/about-clinic.jpg";
 
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { t } = useLang();
+  const site = useSite();
   const crumb = navLinks.find((l) => l.to === "/contact")?.label ?? ui.home;
 
   return (

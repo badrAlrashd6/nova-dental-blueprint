@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin, type AdminContext } from "@/lib/admin-auth";
 import {
   bookingSchema,
   bookingStatuses,
@@ -48,22 +47,6 @@ export const submitBooking = createServerFn({ method: "POST" })
     return { ok: false, reason: "server" };
   });
 
-type AuthedContext = {
-  supabase: SupabaseClient<Database>;
-  claims: { email?: unknown };
-};
-
-const ADMIN_EMAIL = "badralrashd6@gmail.com";
-
-/** Server-side gate run before every admin read or write. */
-async function assertAdmin(context: AuthedContext): Promise<void> {
-  const claimEmail =
-    typeof context.claims.email === "string" ? context.claims.email.trim().toLowerCase() : "";
-  if (claimEmail !== ADMIN_EMAIL) throw new Error("Forbidden");
-  const { data, error } = await context.supabase.rpc("is_nova_admin");
-  if (error || data !== true) throw new Error("Forbidden");
-}
-
 export type AdminBooking = {
   id: string;
   createdAt: string;
@@ -102,6 +85,26 @@ const listSchema = z.object({
     .default(""),
 });
 
+export type BookingCounts = Record<BookingStatus | "total", number>;
+
+async function readBookingCounts(sb: AdminContext["supabase"]): Promise<BookingCounts> {
+  const results = await Promise.all([
+    sb.from("appointment_requests").select("id", { count: "exact", head: true }),
+    ...bookingStatuses.map((status) =>
+      sb
+        .from("appointment_requests")
+        .select("id", { count: "exact", head: true })
+        .eq("status", status),
+    ),
+  ]);
+  if (results.some((result) => result.error)) throw new Error("Could not load booking counts");
+  const counts: BookingCounts = { total: results[0]?.count ?? 0, pending: 0, confirmed: 0, cancelled: 0, completed: 0 };
+  bookingStatuses.forEach((status, index) => {
+    counts[status] = results[index + 1]?.count ?? 0;
+  });
+  return counts;
+}
+
 export const listBookings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => listSchema.parse(input ?? {}))
@@ -125,19 +128,7 @@ export const listBookings = createServerFn({ method: "GET" })
       throw new Error("Could not load bookings");
     }
 
-    const counts: Record<BookingStatus | "total", number> = {
-      total: 0,
-      pending: 0,
-      confirmed: 0,
-      cancelled: 0,
-      completed: 0,
-    };
-    const { data: all, error: countErr } = await sb.from("appointment_requests").select("status");
-    if (countErr) throw new Error("Could not load bookings");
-    for (const r of all ?? []) {
-      counts.total += 1;
-      counts[r.status] += 1;
-    }
+    const counts = await readBookingCounts(sb);
 
     const bookings: AdminBooking[] = (rows ?? []).map((r) => ({
       id: r.id,
@@ -155,6 +146,41 @@ export const listBookings = createServerFn({ method: "GET" })
       status: r.status,
     }));
     return { bookings, counts };
+  });
+
+export type AdminRecentBooking = {
+  id: string;
+  fullName: string;
+  date: string;
+  time: string;
+  service: string;
+  status: BookingStatus;
+  createdAt: string;
+};
+
+export const getAdminOverview = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    const [counts, recentResult] = await Promise.all([
+      readBookingCounts(context.supabase),
+      context.supabase
+        .from("appointment_requests")
+        .select("id, full_name, preferred_date, preferred_time, service_slug, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(5),
+    ]);
+    if (recentResult.error) throw new Error("Could not load recent bookings");
+    const recent: AdminRecentBooking[] = (recentResult.data ?? []).map((row) => ({
+      id: row.id,
+      fullName: row.full_name,
+      date: row.preferred_date,
+      time: row.preferred_time.slice(0, 5),
+      service: row.service_slug,
+      status: row.status,
+      createdAt: row.created_at,
+    }));
+    return { counts, recent };
   });
 
 export const updateBookingStatus = createServerFn({ method: "POST" })

@@ -20,7 +20,8 @@ import { ExperienceSection } from "@/components/home/ExperienceSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { InsurersSection } from "@/components/home/InsurersSection";
 import { CTASection } from "@/components/site/CTASection";
-import { site, ui } from "@/lib/site";
+import { ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 import { useLang } from "@/lib/i18n";
 import heroImage from "@/assets/hero-clinic.jpg";
 import patientCare from "@/assets/patient-care.jpg";
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t, isAr } = useLang();
+  const site = useSite();
   const Arrow = isAr ? ArrowLeft : ArrowRight;
 
   return (

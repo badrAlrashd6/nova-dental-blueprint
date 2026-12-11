@@ -1,25 +1,11 @@
 import type { L } from "./i18n";
-import { contactConfig, contactLinks, pendingLabel } from "@/config/contact";
+import { pendingLabel } from "@/config/contact";
 
-/**
- * Clinic identity. Contact details live in src/config/contact.ts and are
- * placeholders until the real information is provided.
- */
+/** Fixed academic identity; editable public values come from Lovable Cloud. */
 export const site = {
-  name: { ar: "عيادة نوفا لطب الأسنان", en: "Nova Dental Clinic" } as L,
   short: { ar: "نوفا", en: "Nova" } as L,
   city: { ar: "دمشق، سوريا", en: "Damascus, Syria" } as L,
   currency: "SYP",
-  phone: contactConfig.phone,
-  phoneHref: contactLinks.phoneHref,
-  whatsapp: contactConfig.whatsapp,
-  whatsappHref: contactLinks.whatsappHref,
-  email: contactConfig.email,
-  emailHref: contactLinks.emailHref,
-  mapsHref: contactConfig.mapUrl,
-  address: contactConfig.address,
-  hoursList: contactConfig.businessHours,
-  social: contactConfig.social,
   pending: pendingLabel,
 };
 
@@ -105,6 +91,7 @@ export const ui = {
   } as L,
   quickLinks: { ar: "روابط سريعة", en: "Quick Links" } as L,
   workingHours: { ar: "ساعات العمل", en: "Working Hours" } as L,
+  closed: { ar: "مغلق", en: "Closed" } as L,
   contactUs: { ar: "تواصل معنا", en: "Contact" } as L,
   directions: { ar: "الاتجاهات", en: "Get Directions" } as L,
   services: { ar: "الخدمات", en: "Services" } as L,
@@ -445,4 +432,70 @@ export const adminUi = {
     cancelled: { ar: "ملغى", en: "Cancelled" } as L,
     completed: { ar: "مكتمل", en: "Completed" } as L,
   },
+};
+
+/** Bilingual copy for the Phase 3 admin CMS. */
+export const adminCmsUi = {
+  areaTitle: { ar: "إدارة موقع نوفا", en: "Nova site management" } as L,
+  navOverview: { ar: "نظرة عامة", en: "Overview" } as L,
+  navBookings: { ar: "المواعيد", en: "Bookings" } as L,
+  navSettings: { ar: "بيانات العيادة", en: "Clinic settings" } as L,
+  navServices: { ar: "الخدمات", en: "Services" } as L,
+  navDoctors: { ar: "الفريق", en: "Team" } as L,
+  navContent: { ar: "المحتوى والأسئلة", en: "Content & FAQs" } as L,
+  overviewTitle: { ar: "نظرة عامة", en: "Overview" } as L,
+  overviewDesc: {
+    ar: "ملخص طلبات المواعيد التجريبية وآخر النشاطات.",
+    en: "A summary of demo appointment requests and recent activity.",
+  } as L,
+  recentTitle: { ar: "أحدث الطلبات", en: "Recent requests" } as L,
+  recentDesc: { ar: "آخر خمسة طلبات مستلمة.", en: "The five most recently received requests." } as L,
+  viewBookings: { ar: "إدارة المواعيد", en: "Manage bookings" } as L,
+  noRecent: { ar: "لا توجد طلبات بعد.", en: "No requests yet." } as L,
+  settingsTitle: { ar: "بيانات العيادة", en: "Clinic settings" } as L,
+  settingsDesc: {
+    ar: "تظهر القيم المحفوظة على الموقع العام بالعربية والإنجليزية.",
+    en: "Saved values appear on the public site in Arabic and English.",
+  } as L,
+  profileSection: { ar: "الهوية والوصف", en: "Identity and description" } as L,
+  contactSection: { ar: "بيانات التواصل", en: "Contact details" } as L,
+  socialSection: { ar: "الموقع والروابط الاجتماعية", en: "Map and social links" } as L,
+  hoursSection: { ar: "ساعات العمل", en: "Opening hours" } as L,
+  nameAr: { ar: "الاسم بالعربية", en: "Arabic name" } as L,
+  nameEn: { ar: "الاسم بالإنجليزية", en: "English name" } as L,
+  taglineAr: { ar: "الشعار بالعربية", en: "Arabic tagline" } as L,
+  taglineEn: { ar: "الشعار بالإنجليزية", en: "English tagline" } as L,
+  descriptionAr: { ar: "الوصف بالعربية", en: "Arabic description" } as L,
+  descriptionEn: { ar: "الوصف بالإنجليزية", en: "English description" } as L,
+  addressAr: { ar: "العنوان بالعربية", en: "Arabic address" } as L,
+  addressEn: { ar: "العنوان بالإنجليزية", en: "English address" } as L,
+  phone: { ar: "الهاتف", en: "Phone" } as L,
+  whatsapp: { ar: "واتساب", en: "WhatsApp" } as L,
+  email: { ar: "البريد الإلكتروني", en: "Email" } as L,
+  mapUrl: { ar: "رابط الخريطة", en: "Map URL" } as L,
+  instagram: { ar: "إنستغرام", en: "Instagram" } as L,
+  facebook: { ar: "فيسبوك", en: "Facebook" } as L,
+  x: { ar: "إكس", en: "X" } as L,
+  save: { ar: "حفظ التغييرات", en: "Save changes" } as L,
+  saving: { ar: "جارٍ الحفظ...", en: "Saving..." } as L,
+  saved: { ar: "تم حفظ التغييرات.", en: "Changes saved." } as L,
+  saveError: { ar: "تعذر الحفظ. حاول مرة أخرى.", en: "Could not save. Please try again." } as L,
+  validationError: { ar: "راجع الحقول المدخلة وحاول مجدداً.", en: "Review the entered fields and try again." } as L,
+  opensAt: { ar: "وقت الفتح", en: "Opens at" } as L,
+  closesAt: { ar: "وقت الإغلاق", en: "Closes at" } as L,
+  closed: { ar: "مغلق", en: "Closed" } as L,
+  saveDay: { ar: "حفظ اليوم", en: "Save day" } as L,
+  removeHours: { ar: "إزالة الساعات", en: "Remove hours" } as L,
+  removeHoursTitle: { ar: "إزالة ساعات هذا اليوم؟", en: "Remove this day's hours?" } as L,
+  removeHoursDesc: {
+    ar: "سيعود اليوم إلى حالة غير متوفر بدلاً من عرض أوقات محفوظة.",
+    en: "The day will return to not provided instead of showing saved times.",
+  } as L,
+  cancel: { ar: "إلغاء", en: "Cancel" } as L,
+  hoursSaved: { ar: "تم حفظ ساعات اليوم.", en: "Day hours saved." } as L,
+  hoursDeleted: { ar: "تمت إزالة ساعات اليوم.", en: "Day hours removed." } as L,
+  demoSettingsNote: {
+    ar: "تبقى البيانات الفارغة معلنة كغير متوفرة. لا تستخدم بيانات اتصال أو ادعاءات طبية غير موثقة.",
+    en: "Empty values remain marked as not provided. Do not use unverified contact details or medical claims.",
+  } as L,
 };

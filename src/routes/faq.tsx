@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { CTASection } from "@/components/site/CTASection";
 import { faqs } from "@/content/clinic";
 import { useLang } from "@/lib/i18n";
-import { navLinks, site, ui } from "@/lib/site";
+import { navLinks, ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/faq")({
@@ -36,6 +37,7 @@ export const Route = createFileRoute("/faq")({
 
 function FaqPage() {
   const { t } = useLang();
+  const site = useSite();
   const [open, setOpen] = useState<number | null>(0);
   const crumb = navLinks.find((l) => l.to === "/faq")?.label ?? ui.home;
 

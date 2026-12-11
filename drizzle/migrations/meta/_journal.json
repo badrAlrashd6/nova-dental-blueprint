@@ -8,6 +8,13 @@
       "when": 1794903842553,
       "tag": "0000_create_appointment_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797009739759,
+      "tag": "0001_create_clinic_settings_and_content",
+      "breakpoints": true
     }
   ]
 }

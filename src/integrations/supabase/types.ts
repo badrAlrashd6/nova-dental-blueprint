@@ -66,6 +66,126 @@ export type Database = {
         }
         Relationships: []
       }
+      clinic_settings: {
+        Row: {
+          address_ar: string | null
+          address_en: string | null
+          created_at: string
+          description_ar: string | null
+          description_en: string | null
+          email: string | null
+          facebook_url: string | null
+          instagram_url: string | null
+          map_url: string | null
+          name_ar: string
+          name_en: string
+          phone: string | null
+          singleton: boolean
+          tagline_ar: string | null
+          tagline_en: string | null
+          updated_at: string
+          whatsapp: string | null
+          x_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address_ar?: string | null
+          address_en?: string | null
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          email?: string | null
+          facebook_url?: string | null
+          instagram_url?: string | null
+          map_url?: string | null
+          name_ar: string
+          name_en: string
+          phone?: string | null
+          singleton?: boolean
+          tagline_ar?: string | null
+          tagline_en?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          x_url?: string | null
+        }
+        Update: {
+          address_ar?: string | null
+          address_en?: string | null
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          email?: string | null
+          facebook_url?: string | null
+          instagram_url?: string | null
+          map_url?: string | null
+          name_ar?: string
+          name_en?: string
+          phone?: string | null
+          singleton?: boolean
+          tagline_ar?: string | null
+          tagline_en?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          x_url?: string | null
+        }
+        Relationships: []
+      }
+      content_entries: {
+        Row: {
+          content_key: string
+          created_at: string
+          updated_at: string
+          value_ar: string
+          value_en: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_key: string
+          created_at?: string
+          updated_at?: string
+          value_ar: string
+          value_en: string
+        }
+        Update: {
+          content_key?: string
+          created_at?: string
+          updated_at?: string
+          value_ar?: string
+          value_en?: string
+        }
+        Relationships: []
+      }
+      opening_hours: {
+        Row: {
+          closes_at: string | null
+          created_at: string
+          id: string
+          is_closed: boolean
+          opens_at: string | null
+          updated_at: string
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          is_closed?: boolean
+          opens_at?: string | null
+          updated_at?: string
+          weekday: number
+        }
+        Update: {
+          closes_at?: string | null
+          created_at?: string
+          id?: string
+          is_closed?: boolean
+          opens_at?: string | null
+          updated_at?: string
+          weekday?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

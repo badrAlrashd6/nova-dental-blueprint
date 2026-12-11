@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { LanguageProvider, useLang } from "@/lib/i18n";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { publicSettingsQueryOptions } from "@/lib/content.queries";
 
 function NotFoundComponent() {
   const { t } = useLang();
@@ -76,6 +77,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicSettingsQueryOptions),
   head: () => ({
     meta: [
       { charSet: "utf-8" },

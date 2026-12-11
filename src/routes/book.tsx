@@ -8,7 +8,8 @@ import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { doctors, services } from "@/content/clinic";
 import { useLang, type L } from "@/lib/i18n";
-import { navLinks, site, timeSlots, ui } from "@/lib/site";
+import { navLinks, timeSlots, ui } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 import { cn } from "@/lib/utils";
 import {
   MAX_DAYS_AHEAD,
@@ -62,6 +63,7 @@ function newRequestKey(): string {
 
 function BookPage() {
   const { t, lang } = useLang();
+  const site = useSite();
   const crumb = navLinks.find((l) => l.to === "/book")?.label ?? ui.bookHeroEyebrow;
   const [errors, setErrors] = useState<Partial<Record<Fields, L>>>({});
   const [formError, setFormError] = useState<L | null>(null);

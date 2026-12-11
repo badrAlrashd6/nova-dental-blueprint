@@ -1,9 +1,10 @@
 import { cn } from "@/lib/utils";
 import { useLang } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { useSite } from "@/lib/useSite";
 
 export function Logo({ className }: { className?: string }) {
   const { t, isAr } = useLang();
+  const site = useSite();
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span className="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-primary shadow-soft">
