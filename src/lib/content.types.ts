@@ -35,6 +35,7 @@ export type OpeningHour = {
 export type PublicClinicSettings = {
   settings: ClinicSettings;
   hours: OpeningHour[];
+  entries: ContentEntry[];
 };
 
 export function mapClinicSettings(row: ClinicSettingsRow): ClinicSettings {
@@ -93,3 +94,25 @@ export type ContentEntry = {
   valueEn: string;
   updatedAt: string;
 };
+
+export type FaqEntry = {
+  id: string;
+  categoryAr: string;
+  categoryEn: string;
+  questionAr: string;
+  questionEn: string;
+  answerAr: string;
+  answerEn: string;
+  isActive: boolean;
+  sortOrder: number;
+  updatedAt: string;
+};
+
+export function mapFaq(row: Database["public"]["Tables"]["faq_entries"]["Row"]): FaqEntry {
+  return {
+    id: row.id, categoryAr: row.category_ar, categoryEn: row.category_en,
+    questionAr: row.question_ar, questionEn: row.question_en,
+    answerAr: row.answer_ar, answerEn: row.answer_en,
+    isActive: row.is_active, sortOrder: row.sort_order, updatedAt: row.updated_at,
+  };
+}

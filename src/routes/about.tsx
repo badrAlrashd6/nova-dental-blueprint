@@ -40,6 +40,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   const { t } = useLang();
+  const content = useSiteContent();
 
   return (
     <>
@@ -64,8 +65,8 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={100}>
             <SectionHeading eyebrow={t(ui.aboutHeroEyebrow)} title={t(ui.storyTitle)} />
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">{t(ui.storyP1)}</p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t(ui.storyP2)}</p>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground">{t(content("about_story_one", ui.storyP1))}</p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t(content("about_story_two", ui.storyP2))}</p>
           </Reveal>
         </div>
       </Section>

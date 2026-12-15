@@ -79,3 +79,27 @@ export const weekdaySchema = z.object({ weekday: z.number().int().min(0).max(6) 
 
 export type ClinicSettingsInput = z.infer<typeof clinicSettingsSchema>;
 export type OpeningHourInput = z.infer<typeof openingHourSchema>;
+
+export const editableContentKeys = [
+  "home_hero_title", "home_hero_description", "about_story_one", "about_story_two",
+  "home_cta_title", "home_cta_description",
+] as const;
+export const contentEntrySchema = z.object({
+  key: z.enum(editableContentKeys),
+  valueAr: z.string().trim().min(1).max(2000),
+  valueEn: z.string().trim().min(1).max(2000),
+});
+export const faqSchema = z.object({
+  id: z.string().uuid().nullable(),
+  categoryAr: z.string().trim().min(1).max(120),
+  categoryEn: z.string().trim().min(1).max(120),
+  questionAr: z.string().trim().min(1).max(300),
+  questionEn: z.string().trim().min(1).max(300),
+  answerAr: z.string().trim().min(1).max(2000),
+  answerEn: z.string().trim().min(1).max(2000),
+  isActive: z.boolean(),
+  sortOrder: z.number().int().min(0).max(9999),
+});
+export const faqIdSchema = z.object({ id: z.string().uuid() });
+export const contentPageSchema = z.object({ page: z.number().int().min(0).max(10000).default(0) });
+export type FaqInput = z.infer<typeof faqSchema>;

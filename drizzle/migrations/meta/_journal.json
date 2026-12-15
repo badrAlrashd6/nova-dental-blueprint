@@ -15,6 +15,13 @@
       "when": 1797009739759,
       "tag": "0001_create_clinic_settings_and_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797298448952,
+      "tag": "0002_create_editable_faq_entries",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, LayoutDashboard, LogOut, ShieldAlert } from "lucide-react";
+import { CalendarDays, LayoutDashboard, LogOut, ShieldAlert, Settings, FileText } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/site/Container";
@@ -45,6 +45,8 @@ export function AdminDashboard() {
   const links = [
     { to: "/admin", label: adminCmsUi.navOverview, icon: LayoutDashboard, exact: true },
     { to: "/admin/bookings", label: adminCmsUi.navBookings, icon: CalendarDays, exact: false },
+    { to: "/admin/settings", label: adminCmsUi.navSettings, icon: Settings, exact: false },
+    { to: "/admin/content", label: adminCmsUi.navContent, icon: FileText, exact: false },
   ] as const;
 
   return (

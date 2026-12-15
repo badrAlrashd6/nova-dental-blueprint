@@ -22,6 +22,7 @@ import { InsurersSection } from "@/components/home/InsurersSection";
 import { CTASection } from "@/components/site/CTASection";
 import { ui } from "@/lib/site";
 import { useSite } from "@/lib/useSite";
+import { useSiteContent } from "@/lib/content.queries";
 import { useLang } from "@/lib/i18n";
 import heroImage from "@/assets/hero-clinic.jpg";
 import patientCare from "@/assets/patient-care.jpg";
@@ -55,6 +56,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { t, isAr } = useLang();
   const site = useSite();
+  const content = useSiteContent();
   const Arrow = isAr ? ArrowLeft : ArrowRight;
 
   return (
@@ -68,10 +70,10 @@ function Home() {
                 {t(ui.demo)}
               </span>
               <h1 className="mt-6 text-4xl leading-[1.15] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                {t(ui.heroTitle)}
+                {t(content("home_hero_title", ui.heroTitle))}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                {t(ui.heroDesc)}
+                {t(content("home_hero_description", ui.heroDesc))}
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Button

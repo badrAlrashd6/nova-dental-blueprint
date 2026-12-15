@@ -5,10 +5,16 @@ import {
   clinicSettingsSchema,
   openingHourSchema,
   weekdaySchema,
+  contentEntrySchema,
+  contentPageSchema,
+  editableContentKeys,
+  faqSchema,
+  faqIdSchema,
 } from "@/lib/content.schemas";
 import {
   mapClinicSettings,
   mapOpeningHour,
+  mapFaq,
   type PublicClinicSettings,
 } from "@/lib/content.types";
 
@@ -26,6 +32,7 @@ export const getAdminClinicSettings = createServerFn({ method: "GET" })
     return {
       settings: mapClinicSettings(settingsResult.data),
       hours: (hoursResult.data ?? []).map(mapOpeningHour),
+      entries: [],
     };
   });
 
@@ -90,5 +97,68 @@ export const deleteOpeningHour = createServerFn({ method: "POST" })
       .select("id");
     if (error) throw new Error("Could not remove opening hours");
     if (!rows || rows.length !== 1) throw new Error("Opening hours not found");
+    return { ok: true as const };
+  });
+
+export const getAdminContent = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    const { data, error } = await context.supabase.from("content_entries").select("*")
+      .in("content_key", [...editableContentKeys]).limit(6);
+    if (error) throw new Error("Could not load content");
+    return (data ?? []).flatMap((row) => {
+      const key = editableContentKeys.find((key) => key === row.content_key);
+      return key ? [{ key, valueAr: row.value_ar, valueEn: row.value_en, updatedAt: row.updated_at }] : [];
+    });
+  });
+
+export const saveContentEntry = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => contentEntrySchema.parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { data: rows, error } = await context.supabase.from("content_entries")
+      .update({ value_ar: data.valueAr, value_en: data.valueEn })
+      .eq("content_key", data.key).select("content_key");
+    if (error || rows?.length !== 1) throw new Error("Could not save content");
+    return { ok: true as const };
+  });
+
+export const getAdminFaqs = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => contentPageSchema.parse(input ?? {}))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { data: rows, count, error } = await context.supabase.from("faq_entries")
+      .select("*", { count: "exact" }).order("sort_order").order("id")
+      .range(data.page * 20, data.page * 20 + 19);
+    if (error) throw new Error("Could not load FAQs");
+    return { faqs: (rows ?? []).map(mapFaq), total: count ?? 0 };
+  });
+
+export const saveFaq = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => faqSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const value = { category_ar: data.categoryAr, category_en: data.categoryEn,
+      question_ar: data.questionAr, question_en: data.questionEn,
+      answer_ar: data.answerAr, answer_en: data.answerEn,
+      is_active: data.isActive, sort_order: data.sortOrder };
+    const result = data.id
+      ? await context.supabase.from("faq_entries").update(value).eq("id", data.id).select("id")
+      : await context.supabase.from("faq_entries").insert(value).select("id");
+    if (result.error || result.data?.length !== 1) throw new Error("Could not save FAQ");
+    return { ok: true as const };
+  });
+
+export const deleteFaq = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => faqIdSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    const { data: rows, error } = await context.supabase.from("faq_entries").delete().eq("id", data.id).select("id");
+    if (error || rows?.length !== 1) throw new Error("Could not delete FAQ");
     return { ok: true as const };
   });

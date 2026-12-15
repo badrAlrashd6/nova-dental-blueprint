@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { useLang } from "@/lib/i18n";
 import { ui } from "@/lib/site";
 import { useSite } from "@/lib/useSite";
+import { useSiteContent } from "@/lib/content.queries";
 
 export function CTASection() {
   const { t } = useLang();
   const site = useSite();
+  const content = useSiteContent();
 
   return (
     <section className="py-20 sm:py-24">
@@ -21,10 +23,10 @@ export function CTASection() {
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight text-primary-foreground sm:text-4xl">
-              {t(ui.ctaTitle)}
+              {t(content("home_cta_title", ui.ctaTitle))}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-              {t(ui.ctaDesc)}
+              {t(content("home_cta_description", ui.ctaDesc))}
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" variant="secondary" className="rounded-full px-7">

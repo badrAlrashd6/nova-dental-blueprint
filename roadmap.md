@@ -17,3 +17,12 @@
 - [ ] Admin account invite — owner action: More → Users → Add user → Send invitation
 - [x] Update README/AGENTS.md with what was implemented
 - Phase 1 typecheck / standalone build remain deferred and unverified
+
+
+## Phase 3A CMS
+- [ ] Finish clinic settings and opening-hours forms using existing protected actions.
+- [ ] Add protected bilingual content/FAQ editing and connect public pages with safe fallbacks.
+- [ ] Verify migration, validation, unauthorized access, public pages, lint, and available typecheck.
+- [ ] Record outcomes and commit focused changes.
+- [ ] Signed-in save/delete verification awaits the owner's admin invitation; do not change auth.
+- Services/doctors CRUD deferred: existing static booking allowlists and database constraints must remain unchanged.

@@ -155,6 +155,49 @@ export type Database = {
         }
         Relationships: []
       }
+      faq_entries: {
+        Row: {
+          answer_ar: string
+          answer_en: string
+          category_ar: string
+          category_en: string
+          created_at: string
+          id: string
+          is_active: boolean
+          question_ar: string
+          question_en: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_ar: string
+          answer_en: string
+          category_ar: string
+          category_en: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          question_ar: string
+          question_en: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer_ar?: string
+          answer_en?: string
+          category_ar?: string
+          category_en?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          question_ar?: string
+          question_en?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       opening_hours: {
         Row: {
           closes_at: string | null

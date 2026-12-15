@@ -1,44 +1,52 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import { createPublicContentClient } from "@/lib/content.server";
+import { fallbackClinicSettings } from "@/lib/content.defaults";
+import { contentPageSchema, editableContentKeys } from "@/lib/content.schemas";
 import {
   mapClinicSettings,
   mapOpeningHour,
+  mapFaq,
   type PublicClinicSettings,
 } from "@/lib/content.types";
 
 export const getPublicClinicSettings = createServerFn({ method: "GET" }).handler(
   async (): Promise<PublicClinicSettings> => {
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    const url = process.env["SUPABASE_URL"];
-    if (!key || !url) throw new Error("Public content is unavailable");
-
-    const supabase = createClient<Database>(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (input, init) => {
-          const headers = new Headers(init?.headers);
-          if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) {
-            headers.delete("Authorization");
-          }
-          headers.set("apikey", key);
-          return fetch(input, { ...init, headers });
-        },
-      },
-    });
-
-    const [settingsResult, hoursResult] = await Promise.all([
+    try {
+    const supabase = createPublicContentClient();
+    const [settingsResult, hoursResult, entriesResult] = await Promise.all([
       supabase.from("clinic_settings").select("*").eq("singleton", true).single(),
       supabase.from("opening_hours").select("*").order("weekday").limit(7),
+      supabase.from("content_entries").select("*").in("content_key", [...editableContentKeys]).limit(6),
     ]);
-    if (settingsResult.error || !settingsResult.data || hoursResult.error) {
-      console.error("[content] settings load failed", settingsResult.error?.code, hoursResult.error?.code);
-      throw new Error("Could not load clinic settings");
+    if (settingsResult.error || hoursResult.error || entriesResult.error) {
+      console.error("[content] public load failed", settingsResult.error?.code, hoursResult.error?.code, entriesResult.error?.code);
     }
-
     return {
-      settings: mapClinicSettings(settingsResult.data),
+      settings: settingsResult.data ? mapClinicSettings(settingsResult.data) : fallbackClinicSettings,
       hours: (hoursResult.data ?? []).map(mapOpeningHour),
+      entries: (entriesResult.data ?? []).flatMap((row) => {
+        const key = editableContentKeys.find((key) => key === row.content_key);
+        return key ? [{ key, valueAr: row.value_ar, valueEn: row.value_en, updatedAt: row.updated_at }] : [];
+      }),
     };
+    } catch {
+      console.error("[content] public content unavailable; using demo fallback");
+      return { settings: fallbackClinicSettings, hours: [], entries: [] };
+    }
   },
 );
+
+export const getPublicFaqs = createServerFn({ method: "GET" })
+  .inputValidator((input: unknown) => contentPageSchema.parse(input ?? {}))
+  .handler(async ({ data }) => {
+    try {
+      const { data: rows, count, error } = await createPublicContentClient()
+        .from("faq_entries").select("*", { count: "exact" }).eq("is_active", true)
+        .order("sort_order").order("id").range(data.page * 20, data.page * 20 + 19);
+      if (error) throw new Error("Could not load FAQs");
+      return { faqs: (rows ?? []).map(mapFaq), total: count ?? 0 };
+    } catch {
+      console.error("[content] FAQs unavailable; using demo fallback");
+      return { faqs: null, total: 0 };
+    }
+  });
