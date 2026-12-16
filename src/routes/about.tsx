@@ -8,6 +8,7 @@ import { StatsSection } from "@/components/home/StatsSection";
 import { CTASection } from "@/components/site/CTASection";
 import { coreValues, timeline } from "@/content/clinic";
 import { useLang } from "@/lib/i18n";
+import { useSiteContent } from "@/lib/content.queries";
 import { ui } from "@/lib/site";
 import aboutClinic from "@/assets/about-clinic.jpg";
 import team from "@/assets/clinic-team.jpg";
@@ -65,8 +66,12 @@ function AboutPage() {
           </Reveal>
           <Reveal delay={100}>
             <SectionHeading eyebrow={t(ui.aboutHeroEyebrow)} title={t(ui.storyTitle)} />
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">{t(content("about_story_one", ui.storyP1))}</p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t(content("about_story_two", ui.storyP2))}</p>
+            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+              {t(content("about_story_one", ui.storyP1))}
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {t(content("about_story_two", ui.storyP2))}
+            </p>
           </Reveal>
         </div>
       </Section>

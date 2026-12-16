@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
@@ -10,6 +11,7 @@ import { faqs } from "@/content/clinic";
 import { useLang } from "@/lib/i18n";
 import { navLinks, ui } from "@/lib/site";
 import { useSite } from "@/lib/useSite";
+import { publicFaqQueryOptions } from "@/lib/content.queries";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/faq")({
@@ -38,8 +40,17 @@ export const Route = createFileRoute("/faq")({
 function FaqPage() {
   const { t } = useLang();
   const site = useSite();
+  const faqQuery = useQuery(publicFaqQueryOptions(0));
   const [open, setOpen] = useState<number | null>(0);
   const crumb = navLinks.find((l) => l.to === "/faq")?.label ?? ui.home;
+  const displayFaqs = faqQuery.data?.faqs
+    ? faqQuery.data.faqs.map((faq) => ({
+        id: faq.id,
+        category: { ar: faq.categoryAr, en: faq.categoryEn },
+        question: { ar: faq.questionAr, en: faq.questionEn },
+        answer: { ar: faq.answerAr, en: faq.answerEn },
+      }))
+    : faqs.map((faq, index) => ({ id: `fallback-${index}`, ...faq }));
 
   return (
     <>
@@ -52,10 +63,10 @@ function FaqPage() {
 
       <Section>
         <div className="mx-auto max-w-3xl space-y-3">
-          {faqs.map((f, i) => {
+          {displayFaqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <Reveal key={f.question.en} delay={i * 40}>
+              <Reveal key={f.id} delay={i * 40}>
                 <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
                   <button
                     type="button"
