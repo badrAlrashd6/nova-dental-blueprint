@@ -19,6 +19,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AdminCallbackRouteImport } from './routes/admin_.callback'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin/bookings'
@@ -74,6 +75,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminCallbackRoute = AdminCallbackRouteImport.update({
+  id: '/admin_/callback',
+  path: '/admin/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/testimonials': typeof TestimonialsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/admin/callback': typeof AdminCallbackRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/services': typeof ServicesRoute
   '/testimonials': typeof TestimonialsRoute
+  '/admin/callback': typeof AdminCallbackRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/content': typeof AuthenticatedAdminContentRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/testimonials': typeof TestimonialsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/admin_/callback': typeof AdminCallbackRoute
   '/admin_/login': typeof AdminLoginRoute
   '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/testimonials'
     | '/admin'
+    | '/admin/callback'
     | '/admin/login'
     | '/admin/bookings'
     | '/admin/content'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/services'
     | '/testimonials'
+    | '/admin/callback'
     | '/admin/login'
     | '/admin/bookings'
     | '/admin/content'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/testimonials'
     | '/_authenticated/admin'
+    | '/admin_/callback'
     | '/admin_/login'
     | '/_authenticated/admin/bookings'
     | '/_authenticated/admin/content'
@@ -213,6 +225,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   ServicesRoute: typeof ServicesRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  AdminCallbackRoute: typeof AdminCallbackRoute
   AdminLoginRoute: typeof AdminLoginRoute
 }
 
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin_/callback': {
+      id: '/admin_/callback'
+      path: '/admin/callback'
+      fullPath: '/admin/callback'
+      preLoaderRoute: typeof AdminCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin_/login': {
       id: '/admin_/login'
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   ServicesRoute: ServicesRoute,
   TestimonialsRoute: TestimonialsRoute,
+  AdminCallbackRoute: AdminCallbackRoute,
   AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport

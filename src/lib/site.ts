@@ -358,6 +358,12 @@ export const timeSlots: { value: string; label: L }[] = [
 
 /** Copy for the private administrator area. */
 export const adminUi = {
+  completingSignIn: { ar: "جارٍ إكمال تسجيل الدخول...", en: "Completing sign-in..." } as L,
+  callbackError: {
+    ar: "تعذّر إكمال الدخول. قد يكون الرابط منتهياً أو مستخدماً. اطلب رابطاً جديداً وافتح أحدث رسالة مرة واحدة.",
+    en: "Couldn't complete sign-in. The link may have expired or been used. Request a new link and open the latest email once.",
+  } as L,
+  requestNewLink: { ar: "اطلب رابط دخول جديداً", en: "Request a new sign-in link" } as L,
   loginTitle: { ar: "دخول المسؤول", en: "Administrator sign-in" } as L,
   loginDesc: {
     ar: "منطقة خاصة بمسؤول المشروع فقط. لا يوجد تسجيل حسابات جديدة.",
@@ -437,7 +443,10 @@ export const adminUi = {
 /** Bilingual copy for the Phase 3 admin CMS. */
 export const adminCmsUi = {
   contentTitle: { ar: "محتوى الموقع والأسئلة", en: "Site content & FAQs" } as L,
-  contentDesc: { ar: "التعديلات النصية تنشر مباشرة. لا يمكن تعديل الإفصاح الأكاديمي.", en: "Text edits are published immediately. The academic disclosure cannot be edited." } as L,
+  contentDesc: {
+    ar: "التعديلات النصية تنشر مباشرة. لا يمكن تعديل الإفصاح الأكاديمي.",
+    en: "Text edits are published immediately. The academic disclosure cannot be edited.",
+  } as L,
   heroTitle: { ar: "عنوان الصفحة الرئيسية", en: "Homepage title" } as L,
   heroDescription: { ar: "وصف الصفحة الرئيسية", en: "Homepage description" } as L,
   storyOne: { ar: "قصتنا — الفقرة الأولى", en: "About story — first paragraph" } as L,
@@ -450,7 +459,10 @@ export const adminCmsUi = {
   addFaq: { ar: "إضافة سؤال", en: "Add FAQ" } as L,
   newFaq: { ar: "سؤال جديد (غير منشور افتراضياً)", en: "New FAQ (unpublished by default)" } as L,
   noFaqs: { ar: "لا توجد أسئلة منشورة.", en: "No published FAQs." } as L,
-  noAdminFaqs: { ar: "لا توجد أسئلة بعد. أضف السؤال الأول.", en: "No FAQs yet. Add the first one." } as L,
+  noAdminFaqs: {
+    ar: "لا توجد أسئلة بعد. أضف السؤال الأول.",
+    en: "No FAQs yet. Add the first one.",
+  } as L,
   categoryAr: { ar: "التصنيف بالعربية", en: "Arabic category" } as L,
   categoryEn: { ar: "التصنيف بالإنجليزية", en: "English category" } as L,
   questionAr: { ar: "السؤال بالعربية", en: "Arabic question" } as L,
@@ -461,7 +473,10 @@ export const adminCmsUi = {
   sortOrder: { ar: "ترتيب العرض (الأصغر أولاً)", en: "Display order (lowest first)" } as L,
   deleteFaq: { ar: "حذف السؤال", en: "Delete FAQ" } as L,
   deleteFaqTitle: { ar: "حذف هذا السؤال؟", en: "Delete this FAQ?" } as L,
-  deleteFaqDesc: { ar: "سيحذف السؤال نهائياً من الموقع. لا يمكن التراجع.", en: "This permanently removes the FAQ from the site. This cannot be undone." } as L,
+  deleteFaqDesc: {
+    ar: "سيحذف السؤال نهائياً من الموقع. لا يمكن التراجع.",
+    en: "This permanently removes the FAQ from the site. This cannot be undone.",
+  } as L,
   deleted: { ar: "تم الحذف.", en: "Deleted." } as L,
   previous: { ar: "السابق", en: "Previous" } as L,
   next: { ar: "التالي", en: "Next" } as L,
@@ -479,7 +494,10 @@ export const adminCmsUi = {
     en: "A summary of demo appointment requests and recent activity.",
   } as L,
   recentTitle: { ar: "أحدث الطلبات", en: "Recent requests" } as L,
-  recentDesc: { ar: "آخر خمسة طلبات مستلمة.", en: "The five most recently received requests." } as L,
+  recentDesc: {
+    ar: "آخر خمسة طلبات مستلمة.",
+    en: "The five most recently received requests.",
+  } as L,
   viewBookings: { ar: "إدارة المواعيد", en: "Manage bookings" } as L,
   noRecent: { ar: "لا توجد طلبات بعد.", en: "No requests yet." } as L,
   settingsTitle: { ar: "بيانات العيادة", en: "Clinic settings" } as L,
@@ -510,7 +528,10 @@ export const adminCmsUi = {
   saving: { ar: "جارٍ الحفظ...", en: "Saving..." } as L,
   saved: { ar: "تم حفظ التغييرات.", en: "Changes saved." } as L,
   saveError: { ar: "تعذر الحفظ. حاول مرة أخرى.", en: "Could not save. Please try again." } as L,
-  validationError: { ar: "راجع الحقول المدخلة وحاول مجدداً.", en: "Review the entered fields and try again." } as L,
+  validationError: {
+    ar: "راجع الحقول المدخلة وحاول مجدداً.",
+    en: "Review the entered fields and try again.",
+  } as L,
   opensAt: { ar: "وقت الفتح", en: "Opens at" } as L,
   closesAt: { ar: "وقت الإغلاق", en: "Closes at" } as L,
   closed: { ar: "مغلق", en: "Closed" } as L,

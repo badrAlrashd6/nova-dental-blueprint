@@ -7,10 +7,19 @@ import { Button } from "@/components/ui/button";
 import { Section } from "@/components/site/Section";
 import { useLang, type L } from "@/lib/i18n";
 import { adminUi } from "@/lib/site";
+import { adminCallbackUrl, callbackSearch, hasAuthCallback } from "@/lib/admin-callback";
 
 export const Route = createFileRoute("/admin_/login")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
+    if (hasAuthCallback(location.searchStr, location.hash)) {
+      throw redirect({
+        to: "/admin/callback",
+        search: callbackSearch(Object.fromEntries(new URLSearchParams(location.searchStr))),
+        hash: location.hash,
+        replace: true,
+      });
+    }
     const { data } = await supabase.auth.getUser();
     if (data.user) throw redirect({ to: "/admin" });
   },
@@ -50,7 +59,7 @@ function AdminLoginPage() {
       // Never creates accounts; the single admin is invited by the owner.
       options: {
         shouldCreateUser: false,
-        emailRedirectTo: `${window.location.origin}/admin/login`,
+        emailRedirectTo: adminCallbackUrl(window.location.origin),
       },
     });
     // Unknown emails get the same neutral message, so the form cannot be

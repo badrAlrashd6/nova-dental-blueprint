@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
   type ErrorComponentProps,
+  redirect,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -20,6 +21,7 @@ import { LanguageProvider, useLang } from "@/lib/i18n";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { publicSettingsQueryOptions } from "@/lib/content.queries";
+import { callbackSearch, hasAuthCallback } from "@/lib/admin-callback";
 
 function NotFoundComponent() {
   const { t } = useLang();
@@ -77,6 +79,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: ({ location }) => {
+    // Older links or a disallowed redirect may return to the Site URL instead.
+    if (location.pathname === "/" && hasAuthCallback(location.searchStr, location.hash)) {
+      throw redirect({
+        to: "/admin/callback",
+        search: callbackSearch(Object.fromEntries(new URLSearchParams(location.searchStr))),
+        hash: location.hash,
+        replace: true,
+      });
+    }
+  },
   loader: ({ context }) => context.queryClient.ensureQueryData(publicSettingsQueryOptions),
   head: () => ({
     meta: [
